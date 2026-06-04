@@ -1,0 +1,13 @@
+name = "trmnl-whoop"
+main = "src/index.js"
+compatibility_date = "2024-09-23"
+
+# After running `wrangler kv:namespace create STORE`, paste the id below.
+[[kv_namespaces]]
+binding = "STORE"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+# Secrets (set via `wrangler secret put`):
+#   WHOOP_CLIENT_ID
+#   WHOOP_CLIENT_SECRET
+#   API_KEY

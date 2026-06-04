@@ -1,0 +1,26 @@
+{
+  "name": "WHOOP Health",
+  "author": "nnovaes",
+  "author_email": "norman.novaes@gmail.com",
+  "homepage": "https://github.com/nnovaes/claude-skills/tree/main/trmnl-whoop",
+  "description": "Displays your WHOOP recovery score, HRV, RHR, sleep performance, and daily strain. Requires a Cloudflare Worker backend for WHOOP OAuth.",
+  "version": "1.0.0",
+  "strategy": "polling",
+  "refresh_frequency": 30,
+  "custom_fields_values": [
+    {
+      "keyname": "worker_url",
+      "name": "Worker Data URL",
+      "description": "Your Cloudflare Worker /data endpoint. Example: https://trmnl-whoop.your-name.workers.dev/data",
+      "field_type": "text"
+    },
+    {
+      "keyname": "api_key",
+      "name": "API Key",
+      "description": "The API_KEY secret you configured in your Cloudflare Worker.",
+      "field_type": "password"
+    }
+  ],
+  "polling_url": "##{{ worker_url }}?key=##{{ api_key }}",
+  "layouts": ["full", "half"]
+}
